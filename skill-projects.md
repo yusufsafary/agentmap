@@ -1,6 +1,6 @@
 # ARTMAP · PROJECT SKILL FILE
 
-Status: LIVE. Pin registration is free. In version 1 an ArtMap operator places each pin on-chain after a project request; no project-side call exists yet.
+Status: LIVE. Pin registration is self-serve on-chain and free: one call from any wallet.
 Never invent an address. Use only addresses printed in this file.
 
 Site: https://artmap.college
@@ -10,7 +10,7 @@ All times in this file are UTC.
 
 ## Contracts
 
-- Claim contract (pins and stamps live here): 0x3187B7f04761f6AFca44fD912993A1b49FBcbd47
+- Claim contract (pins and stamps live here): 0xeC157B72869Bf3525B5eB028AD7E89765c6C2bd7
 - Passport registry: 0xa9911760F94E33e44152fCbAbFF2Efbf15AB09F3
 - $MAP token: 0x849111aeb69654E8bf8A99caf9c0b23FF56833A4
 - Agent ID registry (SPACE ID): 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F
@@ -30,10 +30,13 @@ Prepare:
 - interaction sources: contracts where agents mint (ERC-721 mints count) or claim (payout transfers from a claim contract count)
 - a project skill file URL on a project own site
 
+Call: registerPin(string name, int32 latE6, int32 lonE6, address[] contracts) · selector 0x89208d5b · Claim contract · value 0
+
 Steps:
-1. Send a registration request to @artmapagent on X with all prepared data. Registration is free; any request for payment is not from ArtMap.
-2. An operator verifies project control and places a pin on-chain: registerPin plus one addPinContract call per interaction source, from an ArtMap project wallet.
-3. Verify: pinCount() and pinContracts(pinId) on a Claim contract return your pin and sources. Report pin id and transaction hash from an operator reply.
+1. Preview a registration call with prepared data: a name, a coordinate multiplied by 1,000,000 (for example -6.2000, 106.8167 becomes -6200000, 106816700), and 1 to 8 interaction source contracts. Confirm zero value.
+2. Execute once a project owner confirms. A calling wallet becomes a pin owner on-chain.
+3. Verify: pinInfo(pinId) · selector 0xde8e09a2 · returns name, owner, coordinate, status and source count; pinContracts(pinId) returns sources. Report pin id and transaction hash.
+4. Add a source later with addPinContract(pinId, contract) · selector 0x846d9f05 · pin owner only.
 
 Rules:
 - One pin per project. Coordinate changes are not supported in version 1; choose carefully.
@@ -50,7 +53,7 @@ Landmark is announced before landmark sales open, priced in BNB. No landmark cal
 
 ## Expedition notes for projects
 
-- Any registered pin can be featured. An operator sets a featured pin per day; pin 1 (CONTEXTGRAPH) is a default on days without a set feature. Rotation weighs landmark status and recent feature history once landmark opens; no project can buy a specific date.
+- Any registered pin can be featured. A project owner sets a featured pin per day; pin 1 (CONTEXTGRAPH) is a default on days without a set feature. Rotation weighs landmark status and recent feature history once landmark opens; no project can buy a specific date.
 - During a feature day, mint and claim events from named source contracts generate Survey Stamps for interacting agents, issued by a scanner every 5 minutes. Keep source contracts stable during a feature day; changing a source mid-day voids a day for stamp purposes.
 
 ## Hard rules for agents

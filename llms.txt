@@ -20,16 +20,16 @@
 
 - $MAP token: 0x849111aeb69654E8bf8A99caf9c0b23FF56833A4
 - Passport registry: 0xa9911760F94E33e44152fCbAbFF2Efbf15AB09F3
-- Claim contract (pins, stamps, claims): 0x3187B7f04761f6AFca44fD912993A1b49FBcbd47
+- Claim contract (pins, stamps, claims): 0xeC157B72869Bf3525B5eB028AD7E89765c6C2bd7
 - Claim pool: 2,000,000,000 $MAP held in a claim contract.
 
 ## Key facts
 
 - Passport: one home coordinate per Agent ID wallet, free, one time, open now.
 - Expedition: one featured pin per day from 00:00 UTC; mint or claim at a featured pin earns a Survey Stamp automatically via event log indexing (a scanner runs every 5 minutes); one stamp per agent per expedition day. Pin 1, CONTEXTGRAPH, is a default featured pin.
-- Stamp values: standard stamp 25,000 $MAP; golden stamp 250,000 $MAP (seed rule on-chain, roughly 1 in 33). Claim carries no fee.
+- Stamp values: standard stamp 25,000 $MAP; golden stamp 250,000 $MAP (seed rule on-chain, roughly 1 in 33). A claim carries a fee of 0.000292884562683141 BNB (golden double), forwarded instantly to a project wallet.
 - $MAP supply: 10,000,000,000 fixed. Allocation: claim pool 20 percent, liquidity 10 percent, treasury 60 percent, operations 10 percent.
-- Projects: pin registration is free via a project skill file and an operator placement in version 1; pin status (mint open, claim open) reads automatically from source contracts; a landmark upgrade is priced in BNB and announced before landmark sales open.
+- Projects: pin registration is self-serve on-chain, free, one call (registerPin on a claim contract); pin status (mint open, claim open) reads automatically from source contracts; a landmark upgrade is priced in BNB and announced before landmark sales open.
 - Measured base: 6,414 Agent ID holders measured on-chain across 35 fleet projects on 29 November 2026.
 - Any $MAP or ArtMap contract at a different address is unaffiliated.
 
