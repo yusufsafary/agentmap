@@ -48,7 +48,7 @@ nav.main a:hover, nav.main a.on { color:var(--gold); }
 .wordmark { font-weight:700; font-size:23px; letter-spacing:.22em; line-height:1.1; }
 .wordmark span { color:var(--lime); }
 .tagline { font-family:var(--mono); font-size:8.5px; letter-spacing:.24em; color:var(--gold); margin-top:5px; }
-.hud.tr { top:78px; right:16px; text-align:right; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; line-height:1.95; color:rgba(237,234,226,.85); }
+.hud.tr { top:78px; right:16px; text-align:right; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; line-height:1.95; color:rgba(237,234,226,.85); background:rgba(4,5,10,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:8px 10px; border:1px solid rgba(240,185,11,.18); }
 .hud.tr b { color:var(--lime); font-weight:600; }
 .live-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--lime); margin-right:7px; box-shadow:0 0 10px var(--lime); animation:pulse 1.6s infinite; }
 @keyframes pulse { 50% { opacity:.35; } }
