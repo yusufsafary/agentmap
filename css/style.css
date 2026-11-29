@@ -229,9 +229,14 @@ footer.site .cstat b { color:var(--lime); font-weight:600; }
 .toplink { position:fixed; right:16px; bottom:16px; z-index:55; width:46px; height:46px; border:1px solid var(--linegold); background:rgba(8,9,14,.9); color:var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:15px; }
 .toplink:hover { background:var(--gold); color:var(--ink); }
 
+.mstats { display:none; }
 @media (max-width:639px){
-  .hud.tr { top:160px; }
-  .hud.tl, .hud.tr { text-shadow:0 1px 10px rgba(0,0,0,.95), 0 0 22px rgba(0,0,0,.8); }
+  .hud.tl { top:106px; text-shadow:0 1px 10px rgba(0,0,0,.95), 0 0 22px rgba(0,0,0,.8); }
+  .hud.tr { display:none; }
+  .mstats { display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:var(--mono); font-size:8.5px; letter-spacing:.08em; color:var(--dim); border-bottom:1px solid var(--line); padding-bottom:9px; margin-bottom:11px; white-space:nowrap; }
+  .mstats b { color:var(--lime); font-weight:600; }
+  .mstats .live-dot { width:6px; height:6px; margin-right:5px; }
+  .feed div:nth-child(n+4) { display:none; }
   .xcard .kick { font-size:9.5px; letter-spacing:.18em; }
   .toplink { display:none; }
 }

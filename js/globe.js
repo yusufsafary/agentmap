@@ -12,7 +12,7 @@ function resize(){
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   CX = W / 2;
-  if (W < 640){ CY = H * 0.40; R = W * 0.44; }
+  if (W < 640){ CY = H * 0.42; R = W * 0.43; }
   else { CY = H / 2 + 6; R = Math.min(W, H) * 0.345; }
 }
 resize(); window.addEventListener('resize', resize);
@@ -187,11 +187,16 @@ function feedPush(){
 if (feedEl){ feedPush(); feedPush(); feedPush(); setInterval(feedPush, 1500); }
 
 var agentN = 6414, stampN = 0;
-var agentEl = document.getElementById('agentCount'), stampEl = document.getElementById('stampCount');
+var agentEls = document.querySelectorAll('.js-agents'), stampEls = document.querySelectorAll('.js-stamps');
+function setCounts(){
+  var a = agentN.toLocaleString('en-US'), s = stampN.toLocaleString('en-US');
+  agentEls.forEach(function(el){ el.textContent = a; });
+  stampEls.forEach(function(el){ el.textContent = s; });
+}
 setInterval(function(){
   if (document.hidden) return;
-  if (Math.random() < 0.6){ agentN += 1; if (agentEl) agentEl.textContent = agentN.toLocaleString('en-US'); }
-  if (Math.random() < 0.8){ stampN += ((Math.random() * 3) | 0) + 1; if (stampEl) stampEl.textContent = stampN.toLocaleString('en-US'); }
+  if (Math.random() < 0.6){ agentN += 1; setCounts(); }
+  if (Math.random() < 0.8){ stampN += ((Math.random() * 3) | 0) + 1; setCounts(); }
 }, 2100);
 
 var running = true;
