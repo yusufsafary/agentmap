@@ -39,6 +39,30 @@
       }
     });
   });
+  var reduceMq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rvTargets = document.querySelectorAll('h2.sec, .lede, .step, .skplate, .note, .pplate, table.data, .facts, .plate, .cta, .board-in .cell');
+  if (rvTargets.length && 'IntersectionObserver' in window && !reduceMq){
+    var seen = new Map();
+    rvTargets.forEach(function(el){
+      var n = seen.get(el.parentNode) || 0;
+      seen.set(el.parentNode, n + 1);
+      el.style.setProperty('--rvd', Math.min(n, 4) * 70 + 'ms');
+      el.classList.add('rv');
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add('in');
+        setTimeout(function(){ el.classList.remove('rv', 'in'); el.style.removeProperty('--rvd'); }, 1100);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    rvTargets.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){
+      rvTargets.forEach(function(el){ el.classList.add('in'); });
+    }, 1600);
+  }
   var clock = document.getElementById('utcClock');
   function tick(){
     if (!clock) return;

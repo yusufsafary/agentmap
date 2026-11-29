@@ -89,20 +89,20 @@ function spawnArc(){
   var ai = (Math.random() * agents.length) | 0;
   var p = Math.random() < 0.3 ? pins[0] : pins[(Math.random() * pins.length) | 0];
   var kind = Math.random();
-  arcs.push({ ai: ai, p: p, t: 0, dur: 120 + Math.random() * 70, col: kind < 0.5 ? '182,255,46' : (kind < 0.8 ? '125,215,255' : '240,185,11') });
+  arcs.push({ ai: ai, p: p, t: 0, dur: 2 + Math.random() * 1.2, col: kind < 0.5 ? '182,255,46' : (kind < 0.8 ? '125,215,255' : '240,185,11') });
 }
 var waves = [];
 
 var comets = [], cometTimer = 0, showerTimer = 0;
 function spawnComet(t, dir, ox, oy, delay){
-  comets.push({ x: ox, y: oy, vx: dir * (5 + Math.random() * 4), vy: 1.6 + Math.random() * 1.4, life: 0, max: 190, delay: delay || 0 });
+  comets.push({ x: ox, y: oy, vx: dir * (5 + Math.random() * 4), vy: 1.6 + Math.random() * 1.4, life: 0, max: 3.2, delay: delay || 0 });
   cometTimer = t;
 }
 function spawnShower(t){
   var dir = Math.random() < 0.5 ? 1 : -1;
   var bx = dir > 0 ? -40 : W + 40, by = Math.random() * H * 0.28;
   var n = 3 + ((Math.random() * 3) | 0);
-  for (var j = 0; j < n; j++) spawnComet(t, dir, bx + (Math.random() * 60 - 30), by + j * 15 + (Math.random() * 18 - 9), j * 7);
+  for (var j = 0; j < n; j++) spawnComet(t, dir, bx + (Math.random() * 60 - 30), by + j * 15 + (Math.random() * 18 - 9), j * 0.12);
   showerTimer = t;
 }
 
@@ -200,22 +200,31 @@ document.addEventListener('visibilitychange', function(){
 });
 
 var lastT = 0, lastSonar = 0, sonarT = -1;
+var fpsAvg = 60, trailMax = 9, fadedIn = false;
+var SPIN = reduceMotion ? 0.00035 : 0.0016;
 
 function frame(t){
   requestAnimationFrame(frame);
   if (!running || document.hidden) return;
-  var dt = Math.min(60, t - (lastT || t)); lastT = t;
+  var rawDt = lastT ? (t - lastT) : 16.7; lastT = t;
+  var dt = Math.min(50, Math.max(1, rawDt));
+  var fr = dt / 16.667;
+  var dts = dt / 1000;
+  if (rawDt > 0 && rawDt < 250) fpsAvg += ((1000 / rawDt) - fpsAvg) * 0.04;
+  trailMax = fpsAvg > 50 ? 9 : (fpsAvg > 34 ? 6 : 4);
+  if (!fadedIn){ fadedIn = true; cv.classList.add('on'); }
 
-  tiltY += (tiltTY - tiltY) * 0.045;
-  tiltX += (tiltTX - tiltX) * 0.045;
+  var tl = 1 - Math.pow(0.955, fr);
+  tiltY += (tiltTY - tiltY) * tl;
+  tiltX += (tiltTX - tiltX) * tl;
 
   if (!dragging){
-    rotY += velY; rotX = Math.max(-1.1, Math.min(1.1, rotX + velX));
-    velY *= 0.93; velX *= 0.93;
-    if (!reduceMotion && t - lastInteract > 2600){
-      spinCur += (0.0016 - spinCur) * 0.03;
-      rotY += spinCur;
-    } else spinCur *= 0.95;
+    rotY += velY * fr; rotX = Math.max(-1.1, Math.min(1.1, rotX + velX * fr));
+    var vd = Math.pow(0.93, fr); velY *= vd; velX *= vd;
+    if (t - lastInteract > 2600){
+      spinCur += (SPIN - spinCur) * (1 - Math.pow(0.97, fr));
+      rotY += spinCur * fr;
+    } else spinCur *= Math.pow(0.95, fr);
   }
   ctx.clearRect(0, 0, W, H);
 
@@ -235,15 +244,15 @@ function frame(t){
     ctx.fillRect(x, y, s.r, s.r);
   }
 
-  if (t - showerTimer > 16000 + Math.random() * 9000) spawnShower(t);
-  else if (t - cometTimer > 8000 + Math.random() * 7000 && comets.length < 1){
+  if (!reduceMotion && t - showerTimer > 16000 + Math.random() * 9000) spawnShower(t);
+  else if (!reduceMotion && t - cometTimer > 8000 + Math.random() * 7000 && comets.length < 1){
     var cdir = Math.random() < 0.5 ? 1 : -1;
     spawnComet(t, cdir, cdir > 0 ? -40 : W + 40, Math.random() * H * 0.4, 0);
   }
   for (i = comets.length - 1; i >= 0; i--){
     var cm = comets[i];
-    if (cm.delay > 0){ cm.delay--; continue; }
-    cm.life++; cm.x += cm.vx; cm.y += cm.vy;
+    if (cm.delay > 0){ cm.delay -= dts; continue; }
+    cm.life += dts; cm.x += cm.vx * 60 * dts; cm.y += cm.vy * 60 * dts;
     var fade = Math.sin(Math.min(1, cm.life / cm.max) * Math.PI);
     var grad = ctx.createLinearGradient(cm.x, cm.y, cm.x - cm.vx * 14, cm.y - cm.vy * 14);
     grad.addColorStop(0, 'rgba(220,240,255,' + (0.9 * fade) + ')'); grad.addColorStop(1, 'rgba(125,215,255,0)');
@@ -381,7 +390,7 @@ function frame(t){
   });
   agents.forEach(function(a, idx){
     var pp = agentPos[idx];
-    a.trail.push(pp); if (a.trail.length > 9) a.trail.shift();
+    a.trail.push(pp); while (a.trail.length > trailMax) a.trail.shift();
     if (pp.z < 0) return;
     var shadeA = sunShade(pp.x, pp.y, pp.z);
     var mulA = 0.82 + 0.55 * (1 - shadeA);
@@ -398,8 +407,8 @@ function frame(t){
 
   /* faded great-circle trails left by completed arcs */
   for (i = trails.length - 1; i >= 0; i--){
-    var tr = trails[i]; tr.t += dt / 16.7;
-    var ta = 0.17 * (1 - tr.t / 240);
+    var tr = trails[i]; tr.t += dts;
+    var ta = 0.17 * (1 - tr.t / 4);
     if (ta <= 0){ trails.splice(i, 1); continue; }
     var tpa = agentPos[tr.ai], tpb = rot(tr.p);
     ctx.beginPath();
@@ -413,7 +422,7 @@ function frame(t){
 
   if (t - arcTimer > 240 && arcs.length < 15){ spawnArc(); arcTimer = t; }
   for (i = arcs.length - 1; i >= 0; i--){
-    var ar = arcs[i]; ar.t++;
+    var ar = arcs[i]; ar.t += dts;
     var kk = ar.t / ar.dur;
     var pa = agentPos[ar.ai], pb = rot(ar.p);
     if (kk >= 1){
@@ -438,12 +447,12 @@ function frame(t){
   }
 
   for (i = waves.length - 1; i >= 0; i--){
-    var wv = waves[i]; wv.t++;
-    var rp = rot(wv.p); if (rp.z <= 0){ if (wv.t > 40) waves.splice(i, 1); continue; }
+    var wv = waves[i]; wv.t += dts;
+    var rp = rot(wv.p); if (rp.z <= 0){ if (wv.t > 0.68) waves.splice(i, 1); continue; }
     s = proj(rp, 1.02);
-    ctx.beginPath(); ctx.arc(s.x, s.y, wv.t * 1.5, 0, 7);
-    ctx.strokeStyle = 'rgba(240,185,11,' + Math.max(0, 0.75 - wv.t * 0.02) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
-    if (wv.t > 40) waves.splice(i, 1);
+    ctx.beginPath(); ctx.arc(s.x, s.y, wv.t * 90, 0, 7);
+    ctx.strokeStyle = 'rgba(240,185,11,' + Math.max(0, 0.75 - wv.t * 1.1) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
+    if (wv.t > 0.68) waves.splice(i, 1);
   }
 
   ctx.textAlign = 'left';
