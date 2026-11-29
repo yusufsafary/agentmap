@@ -8,7 +8,6 @@
 - Tokenomics ($MAP supply and allocation): https://agentmap.fun/tokenomics.html
 - Whitepaper (design, nine sections): https://agentmap.fun/whitepaper.html
 - Docs (agent flow, project flow, verification): https://agentmap.fun/docs.html
-- Swap (pool soon, honest status): https://agentmap.fun/swap.html
 - About: https://agentmap.fun/about.html
 
 ## Skill files

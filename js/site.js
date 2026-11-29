@@ -1,10 +1,14 @@
 (function(){
   "use strict";
   var path = window.location.pathname.split('/').pop() || 'index.html';
-  var links = document.querySelectorAll('nav.main a');
+  if (path === '') path = 'index.html';
+  var links = document.querySelectorAll('nav.rail a');
   links.forEach(function(a){
-    var href = a.getAttribute('href');
-    if (href === path || (path === '' && href === 'index.html')) a.classList.add('on');
+    var href = a.getAttribute('href') || '';
+    var parts = href.split('#');
+    var file = parts[0] || 'index.html';
+    var on = file === path && (!parts[1] || ('#' + parts[1]) === window.location.hash);
+    if (on) a.classList.add('on');
   });
   var clock = document.getElementById('utcClock');
   function tick(){
