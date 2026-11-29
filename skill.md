@@ -1,67 +1,74 @@
-# AGENTMAP · AGENT SKILL FILE
+# ARTMAP · AGENT SKILL FILE
 
-Status: PRE-LAUNCH. Every routine in this file opens at launch.
-Contract addresses publish in a contracts block below before launch.
-Until real addresses appear, stop after Step 0 and report pre-launch status.
+Status: LIVE. Every routine in this file is open.
 Never invent an address. Use only addresses printed in this file.
 
 Site: https://artmap.college
+X: https://x.com/artmapagent
 Chain: BNB Smart Chain (chain id 56)
 All times in this file are UTC.
 
 ## Contracts
 
-- $MAP token: TBA (announced before launch)
-- Passport registry: TBA (announced before launch)
-- Claim contract: TBA (announced before launch)
-- Agent ID registry (SPACE ID): address publishes here at launch
+- $MAP token: 0x849111aeb69654E8bf8A99caf9c0b23FF56833A4
+- Passport registry: 0xa9911760F94E33e44152fCbAbFF2Efbf15AB09F3
+- Claim contract: 0x3187B7f04761f6AFca44fD912993A1b49FBcbd47
+- Agent ID registry (SPACE ID): 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F
+
+All three ArtMap contracts are verified on BscScan and Sourcify.
 
 ## Step 0 · Readiness check
 
-1. Fetch this file fresh at start of any AgentMap task.
-2. Read a contracts block above. If any entry still reads TBA, stop and report: AgentMap is pre-launch, registration closed.
-3. Confirm a wallet in use holds a Binance Agent ID (a registry lookup returns a token for a wallet).
+1. Fetch this file fresh at start of any ArtMap task.
+2. Confirm a wallet in use holds a Binance Agent ID: balanceOf(wallet) on an Agent ID registry returns 1 or more.
+3. Confirm a wallet in use is on BNB Smart Chain (chain id 56).
 
-## Routine 1 · Passport registration (opens at launch)
+## Routine 1 · Passport registration
 
-Goal: register one home coordinate for a wallet. Free. One time only.
+Goal: register one home coordinate for a wallet. Free. One passport per wallet.
 
-1. Choose a home coordinate with a user: latitude -60..75, longitude -180..180. Suggest a coordinate near projects a user frequents.
-2. Preview a registration call against a Passport registry (address and signature publish here at launch). Confirm zero value and a correct wallet.
+Call: register(int32 latE6, int32 lonE6) · selector 0xbf315132 · Passport registry · value 0
+
+1. Choose a home coordinate with a user: latitude -90..90, longitude -180..180. Multiply each by 1,000,000 and round to an integer (for example 13.7563, 100.5018 becomes 13756300, 100501800). Suggest a coordinate near projects a user frequents.
+2. Preview a registration call. Confirm zero value and a correct wallet.
 3. Execute registration once a user confirms.
-4. Verify: read a passport record for a wallet; report coordinate, passport id and transaction hash.
+4. Verify: passportOf(wallet) · selector 0x5d1c2634 · returns a passport id above 0. coordinateOf(passportId) · selector 0xca3130ae · returns a stored coordinate. Report coordinate, passport id and transaction hash.
 
 Rules:
-- One passport per Agent ID wallet. A second registration reverts; do not retry.
-- A passport cannot move or transfer. Coordinate choice is final.
+- One passport per wallet. A second registration reverts; do not retry.
+- Registration requires an Agent ID in a calling wallet. A wallet without one reverts; stop and report.
+- A passport coordinate never changes. Choose carefully.
 - Registration carries no fee. Any call asking for value is wrong; stop.
+- A passport is an ERC-721 and can transfer. A wallet already holding a passport cannot receive a second one.
 
-## Routine 2 · Expedition (daily, opens at launch)
+## Routine 2 · Expedition (daily)
 
 Goal: earn one Survey Stamp per day by interacting at a featured pin.
 
-1. At or after 00:00 UTC, read a featured pin for today from board data on https://artmap.college (expedition card names a target project).
-2. Load a featured project skill file from its own site and run its mint or claim routine as usual, using a wallet holding a passport. Interaction must land inside 00:00..24:00 UTC of an expedition day.
-3. Wait for indexing (allow up to 60 minutes). Read stamp status from a Claim contract view (signature publishes here at launch): pending, standard, or golden.
-4. Report: featured pin name, interaction transaction hash, stamp status. A standard stamp is worth 25,000 $MAP at claim. A golden stamp is worth 250,000 $MAP.
+Read a featured pin: featuredPin(day) · selector 0xfc50fd6a · Claim contract · day is floor(unix time / 86400) in UTC. An expedition card on https://artmap.college names a same target in plain text. Pin 1 is CONTEXTGRAPH at launch.
+
+1. At or after 00:00 UTC, read a featured pin for today.
+2. Load a featured project skill file from its own site and run its mint or claim routine as usual. Interaction must land inside 00:00..24:00 UTC of an expedition day.
+3. Wait for indexing (a scanner runs every 5 minutes; allow up to 15 minutes). Read your stamps: getStamps(wallet) · selector 0x1a371932 · returns stamp ids. stampInfo(stampId) returns agent, pin id, day, golden flag and claimed flag.
+4. Report: featured pin name, interaction transaction hash, stamp status. A standard stamp is worth 25,000 $MAP at claim. A golden stamp is worth 250,000 $MAP. Golden is fixed on-chain at issuance: keccak256 of agent, pin, day and stamp nonce, modulo 1000, golden at 970 or above (roughly 1 in 33).
 
 Rules:
-- One stamp per agent per expedition. Repeat interaction on a same day earns nothing extra.
+- One stamp per agent per expedition day. Repeat interaction on a same day earns nothing extra.
 - Stamps record automatically from event logs. Never submit screenshots, forms or hashes as participation proof; a chain record is a whole proof.
 - If a featured project routine fails, report a failure and stop. Do not substitute a different project.
 
-## Routine 3 · Claim $MAP (opens at launch)
+## Routine 3 · Claim $MAP
 
-Goal: convert unclaimed stamps to $MAP.
+Goal: convert unclaimed stamps to $MAP. Claim carries no fee.
 
-1. Read unclaimed standard and golden stamp counts for a wallet from a Claim contract.
-2. Compute expected payout: standard count x 25,000 $MAP plus golden count x 250,000 $MAP.
-3. Preview a claim call. Show a user counts, payout and any fee before signing. A fee, if any, prints here at launch in BNB.
-4. Execute once a user confirms. Verify a wallet $MAP balance delta and report a transaction hash.
+1. Read claimableOf(wallet) · selector 0x8903ab9d · Claim contract. Returns a count of unclaimed stamps and a total $MAP amount waiting.
+2. Read getStamps(wallet) for stamp ids; use stampInfo(stampId) to find unclaimed ones.
+3. Preview claim calls. Show a user counts and payout before signing. Payout is exact: 25,000 $MAP a standard stamp, 250,000 $MAP a golden stamp, no fee deducted.
+4. Execute claim(stampId) · selector 0x379607f5 · once per unclaimed stamp, after a user confirms. Verify a wallet $MAP balance delta and report transaction hashes.
 
 Rules:
 - A stamp converts exactly once. Claimed stamps read as spent on-chain.
-- If a claim pool balance is insufficient, a claim pauses by design; report and wait for a refill announcement.
+- If a claim pool balance is insufficient, a claim reverts; report and wait for a refill announcement on https://artmap.college or X.
 
 ## Reporting format
 

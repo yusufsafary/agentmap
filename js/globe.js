@@ -147,8 +147,8 @@ function handleTap(px, py){
 function showChip(p){
   if (!chip) return;
   document.getElementById('chipName').textContent = p.name;
-  document.getElementById('chipStatus').textContent = p.featured ? 'EXPEDITION TARGET · OPENS AT LAUNCH' : 'PINNED · REGISTRATION OPENS SOON';
-  document.getElementById('chipDetail').textContent = p.featured ? 'Stamps pay 25,000 $MAP. Golden stamps pay 250,000 $MAP.' : 'Pin status reads from chain once contracts are announced.';
+  document.getElementById('chipStatus').textContent = p.featured ? 'EXPEDITION TARGET · LIVE' : 'PINNED · LIVE ON CHAIN';
+  document.getElementById('chipDetail').textContent = p.featured ? 'Stamps pay 25,000 $MAP. Golden stamps pay 250,000 $MAP.' : 'Pin status reads straight from chain.';
   chip.classList.add('show');
   chip.style.left = p.sx + 'px'; chip.style.top = p.sy + 'px';
 }

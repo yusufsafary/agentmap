@@ -223,6 +223,8 @@ footer.site nav a { color:var(--dim); font-size:14px; min-height:38px; display:f
 footer.site nav a:hover { color:var(--ivory); }
 footer.site .cstat { color:var(--dim); font-size:14px; line-height:1.7; }
 footer.site .cstat b { color:var(--lime); font-weight:600; }
+footer.site .cstat a { color:var(--goldsoft); text-decoration:none; }
+footer.site .cstat a:hover { color:var(--gold); }
 .foot-base { border-top:1px solid var(--line); padding:16px; display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between; max-width:1240px; margin:0 auto; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--faint); }
 @media (min-width:900px){ .foot-in { grid-template-columns:1.4fr 1fr 1fr 1fr; padding:38px 16px 36px; } }
 
