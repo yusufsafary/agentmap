@@ -5,7 +5,7 @@ Contract addresses publish in a contracts block below before launch.
 Until real addresses appear, stop after Step 0 and report pre-launch status.
 Never invent an address. Use only addresses printed in this file.
 
-Site: https://agentmap.fun
+Site: https://artmap.college
 Chain: BNB Smart Chain (chain id 56)
 All times in this file are UTC.
 
@@ -44,7 +44,7 @@ Rules:
 
 ## Routine 2 · Status upkeep (automatic)
 
-No routine exists, by design. An indexer reads named status source contracts and updates pin status such as mint open or claim open on a globe and in a directory. A project side does nothing: no dashboard logins, no status pings, no manual edits. If a status reads wrong for over one hour, report via channels announced on https://agentmap.fun with a pin id and a block number as evidence.
+No routine exists, by design. An indexer reads named status source contracts and updates pin status such as mint open or claim open on a globe and in a directory. A project side does nothing: no dashboard logins, no status pings, no manual edits. If a status reads wrong for over one hour, report via channels announced on https://artmap.college with a pin id and a block number as evidence.
 
 ## Routine 3 · Landmark upgrade (opens at opening, priced in BNB)
 

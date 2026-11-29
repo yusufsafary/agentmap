@@ -5,7 +5,7 @@ Contract addresses publish in a contracts block below before launch.
 Until real addresses appear, stop after Step 0 and report pre-launch status.
 Never invent an address. Use only addresses printed in this file.
 
-Site: https://agentmap.fun
+Site: https://artmap.college
 Chain: BNB Smart Chain (chain id 56)
 All times in this file are UTC.
 
@@ -40,7 +40,7 @@ Rules:
 
 Goal: earn one Survey Stamp per day by interacting at a featured pin.
 
-1. At or after 00:00 UTC, read a featured pin for today from board data on https://agentmap.fun (expedition card names a target project).
+1. At or after 00:00 UTC, read a featured pin for today from board data on https://artmap.college (expedition card names a target project).
 2. Load a featured project skill file from its own site and run its mint or claim routine as usual, using a wallet holding a passport. Interaction must land inside 00:00..24:00 UTC of an expedition day.
 3. Wait for indexing (allow up to 60 minutes). Read stamp status from a Claim contract view (signature publishes here at launch): pending, standard, or golden.
 4. Report: featured pin name, interaction transaction hash, stamp status. A standard stamp is worth 25,000 $MAP at claim. A golden stamp is worth 250,000 $MAP.
