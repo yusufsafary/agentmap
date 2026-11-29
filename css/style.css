@@ -30,8 +30,8 @@ header.site { position:fixed; inset:0 0 auto 0; z-index:60; background:rgba(4,5,
 .head-in { display:flex; align-items:center; gap:12px; height:52px; max-width:1240px; margin:0 auto; padding:0 16px; }
 .brand { display:flex; align-items:center; gap:9px; color:var(--ivory); flex:0 0 auto; min-height:44px; }
 .brand .logomark { width:26px; height:26px; flex:0 0 auto; }
-.brand .logoword { height:25px; width:auto; color:var(--ivory); flex:0 0 auto; }
-.logoword .apex { fill:var(--gold); }
+.brand .wm { font-family:var(--disp); font-weight:700; font-size:16.5px; letter-spacing:.13em; color:var(--ivory); flex:0 0 auto; line-height:1; padding-top:1px; }
+
 .status-chip { margin-left:auto; font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--ink); background:var(--lime); padding:6px 10px; flex:0 0 auto; font-weight:600; white-space:nowrap; }
 nav.rail { border-top:1px solid var(--line); }
 .rail-in { display:flex; overflow-x:auto; scrollbar-width:none; max-width:1240px; margin:0 auto; padding:0 8px; }
@@ -41,7 +41,7 @@ nav.rail a:first-child { border-left:1px solid rgba(237,234,226,.07); }
 nav.rail a .no { color:var(--gold); font-size:10px; }
 nav.rail a:hover { color:var(--ivory); }
 nav.rail a.on { color:var(--gold); background:rgba(240,185,11,.08); box-shadow:inset 0 -2px 0 var(--gold); }
-@media (min-width:900px){ .brand .logoword { height:27px; } nav.rail a { padding:0 16px; font-size:11.5px; } }
+@media (min-width:900px){ .brand .wm { font-size:17.5px; } nav.rail a { padding:0 16px; font-size:11.5px; } }
 
 /* ---------- hero ---------- */
 .hero { position:relative; height:100svh; min-height:560px; overflow:hidden; background:var(--ink); }
@@ -52,7 +52,7 @@ nav.rail a.on { color:var(--gold); background:rgba(240,185,11,.08); box-shadow:i
 .hud { position:absolute; z-index:5; pointer-events:none; }
 .hud.tl { top:112px; left:16px; }
 .wordmark { line-height:1; }
-.wordmark .logoword { height:24px; width:auto; color:var(--ivory); display:block; }
+.wordmark .wm { font-family:var(--disp); font-weight:700; font-size:21px; letter-spacing:.13em; color:var(--ivory); display:block; line-height:1; }
 .tagline { font-family:var(--mono); font-size:8.5px; letter-spacing:.24em; color:var(--gold); margin-top:5px; }
 .hud.tr { top:112px; right:16px; text-align:right; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; line-height:1.95; color:rgba(237,234,226,.85); background:rgba(4,5,10,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); padding:8px 10px; border:1px solid rgba(240,185,11,.18); }
 .hud.tr b { color:var(--lime); font-weight:600; }
@@ -76,7 +76,7 @@ nav.rail a.on { color:var(--gold); background:rgba(240,185,11,.08); box-shadow:i
 #pinChip .ps { font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:var(--lime); margin-top:3px; line-height:1.7; }
 #pinChip .pd { font-size:11.5px; color:var(--dim); margin-top:4px; line-height:1.5; }
 @media (min-width:640px){
-  .hud.tl { top:128px; left:36px; } .wordmark .logoword { height:36px; } .tagline { font-size:11.5px; letter-spacing:.3em; margin-top:7px; }
+  .hud.tl { top:128px; left:36px; } .wordmark .wm { font-size:32px; } .tagline { font-size:11.5px; letter-spacing:.3em; margin-top:7px; }
   .hud.tr { top:132px; right:36px; font-size:12.5px; letter-spacing:.18em; line-height:2.05; }
   .hud.bl { left:36px; right:auto; bottom:34px; width:440px; }
   .xcard { padding:16px 20px; } .xcard .target { font-size:24px; } .xcard .sub { font-size:13.5px; }
@@ -213,8 +213,8 @@ main.page { padding:134px 0 84px; }
 /* ---------- footer ---------- */
 footer.site { border-top:1px solid var(--line); background:#06070c; margin-top:0; overflow:hidden; }
 .foot-mark { max-width:1240px; margin:0 auto; padding:36px 16px 2px; line-height:1; }
-.foot-mark .logoword { height:clamp(46px,11vw,104px); width:auto; max-width:100%; color:rgba(237,234,226,.07); display:block; }
-.foot-mark .logoword .apex { fill:rgba(240,185,11,.16); }
+.foot-word { font-family:var(--disp); font-weight:700; font-size:clamp(44px,10.6vw,100px); letter-spacing:.1em; line-height:1; color:rgba(237,234,226,.07); white-space:nowrap; }
+
 .foot-in { display:grid; gap:28px; padding:30px 16px 30px; max-width:1240px; margin:0 auto; }
 .foot-brand p { color:var(--faint); font-size:13px; line-height:1.65; max-width:320px; }
 footer.site h4 { font-family:var(--mono); font-size:10.5px; letter-spacing:.28em; color:var(--gold); margin-bottom:13px; }

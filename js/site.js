@@ -1,12 +1,11 @@
 (function(){
   "use strict";
-  var path = window.location.pathname.split('/').pop() || 'index.html';
-  if (path === '') path = 'index.html';
+  var path = window.location.pathname.split('/').pop() || '';
   var links = document.querySelectorAll('nav.rail a');
   links.forEach(function(a){
     var href = a.getAttribute('href') || '';
     var parts = href.split('#');
-    var file = parts[0] || 'index.html';
+    var file = (parts[0] || '').replace(/^\.\//, '').replace(/\/$/, '');
     var on = file === path && (!parts[1] || ('#' + parts[1]) === window.location.hash);
     if (on) a.classList.add('on');
   });

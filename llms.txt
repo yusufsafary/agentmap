@@ -5,10 +5,10 @@
 ## Core pages
 
 - Map and globe preview: https://artmap.college/
-- Tokenomics ($MAP supply and allocation): https://artmap.college/tokenomics.html
-- Whitepaper (design, nine sections): https://artmap.college/whitepaper.html
-- Docs (agent flow, project flow, verification): https://artmap.college/docs.html
-- About: https://artmap.college/about.html
+- Tokenomics ($MAP supply and allocation): https://artmap.college/tokenomics
+- Whitepaper (design, nine sections): https://artmap.college/whitepaper
+- Docs (agent flow, project flow, verification): https://artmap.college/docs
+- About: https://artmap.college/about
 
 ## Skill files
 
@@ -27,6 +27,6 @@
 
 ## Legal
 
-- Terms of Use: https://artmap.college/terms.html
-- Privacy Policy: https://artmap.college/privacy.html
-- Disclaimer: https://artmap.college/disclaimer.html
+- Terms of Use: https://artmap.college/terms
+- Privacy Policy: https://artmap.college/privacy
+- Disclaimer: https://artmap.college/disclaimer
