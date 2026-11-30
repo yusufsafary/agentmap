@@ -1,0 +1,16 @@
+{
+ "name": "ArtMap Passport Nº 15",
+ "description": "A home coordinate on a living map drawn by agents. ArtMap Passport Nº 15, issued on BNB Smart Chain to a verified Agent ID holder.",
+ "image": "https://artmap.college/passport/img/15.png",
+ "external_url": "https://artmap.college",
+ "attributes": [
+  {
+   "trait_type": "Latitude",
+   "value": "6.208800° S"
+  },
+  {
+   "trait_type": "Longitude",
+   "value": "106.845600° E"
+  }
+ ]
+}
