@@ -7,13 +7,15 @@ var chip = document.getElementById('pinChip');
 var DPR = Math.min(window.devicePixelRatio || 1, 2);
 var W = 0, H = 0, CX = 0, CY = 0, R = 0;
 function resize(){
-  W = window.innerWidth; H = window.innerHeight;
+  var stage = cv.parentNode;
+  W = stage ? stage.clientWidth : window.innerWidth;
+  H = stage ? stage.clientHeight : window.innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   CX = W / 2;
-  if (W < 640){ CY = H * 0.42; R = W * 0.43; }
-  else { CY = H / 2 + 6; R = Math.min(W, H) * 0.345; }
+  if (W < 640){ CY = H / 2; R = Math.min(W, H) * 0.44; }
+  else { CY = H / 2; R = Math.min(W, H) * 0.44; }
 }
 resize(); window.addEventListener('resize', resize);
 
@@ -74,7 +76,7 @@ var agents = [];
 
 var ORBITS = [
   { tiltX: 1.15, tiltZ: 0.35, rad: 1.32, speed: 0.00045, n: 3, col: '240,185,11' },
-  { tiltX: 0.72, tiltZ: -0.5, rad: 1.45, speed: -0.00032, n: 2, col: '125,215,255' },
+  { tiltX: 0.72, tiltZ: -0.5, rad: 1.45, speed: -0.00032, n: 2, col: '240,185,11' },
   { tiltX: 1.9, tiltZ: 0.9, rad: 1.24, speed: 0.0006, n: 2, col: '182,255,46' }
 ];
 function orbitPoint(o, ang){
@@ -89,7 +91,7 @@ function spawnArc(){
   var ai = (Math.random() * agents.length) | 0;
   var p = Math.random() < 0.3 ? pins[0] : pins[(Math.random() * pins.length) | 0];
   var kind = Math.random();
-  arcs.push({ ai: ai, p: p, t: 0, dur: 2 + Math.random() * 1.2, col: kind < 0.5 ? '182,255,46' : (kind < 0.8 ? '125,215,255' : '240,185,11') });
+  arcs.push({ ai: ai, p: p, t: 0, dur: 2 + Math.random() * 1.2, col: kind < 0.5 ? '182,255,46' : (kind < 0.8 ? '240,185,11' : '240,185,11') });
 }
 var waves = [];
 
@@ -260,24 +262,24 @@ function frame(t){
     cm.life += dts; cm.x += cm.vx * 60 * dts; cm.y += cm.vy * 60 * dts;
     var fade = Math.sin(Math.min(1, cm.life / cm.max) * Math.PI);
     var grad = ctx.createLinearGradient(cm.x, cm.y, cm.x - cm.vx * 14, cm.y - cm.vy * 14);
-    grad.addColorStop(0, 'rgba(220,240,255,' + (0.9 * fade) + ')'); grad.addColorStop(1, 'rgba(125,215,255,0)');
+    grad.addColorStop(0, 'rgba(255,244,214,' + (0.9 * fade) + ')'); grad.addColorStop(1, 'rgba(240,185,11,0)');
     ctx.beginPath(); ctx.moveTo(cm.x, cm.y); ctx.lineTo(cm.x - cm.vx * 14, cm.y - cm.vy * 14);
     ctx.strokeStyle = grad; ctx.lineWidth = 1.8; ctx.stroke();
     ctx.beginPath(); ctx.arc(cm.x, cm.y, 2, 0, 7);
-    ctx.fillStyle = 'rgba(235,248,255,' + (0.95 * fade) + ')'; ctx.shadowColor = '#7dd7ff'; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255,244,214,' + (0.95 * fade) + ')'; ctx.shadowColor = '#f0b90b'; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
     if (cm.life > cm.max || cm.x < -80 || cm.x > W + 80) comets.splice(i, 1);
   }
 
   g = ctx.createRadialGradient(CX, CY, R * 0.3, CX, CY, R * 1.7);
-  g.addColorStop(0, 'rgba(240,185,11,0.08)'); g.addColorStop(0.55, 'rgba(125,215,255,0.05)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  g.addColorStop(0, 'rgba(240,185,11,0.08)'); g.addColorStop(0.55, 'rgba(240,185,11,0.05)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   /* atmosphere halo behind globe */
   g = ctx.createRadialGradient(CX, CY, R * 0.82, CX, CY, R * 1.5);
-  g.addColorStop(0, 'rgba(125,215,255,0)');
-  g.addColorStop(0.24, 'rgba(125,215,255,0.13)');
-  g.addColorStop(0.45, 'rgba(125,215,255,0.05)');
-  g.addColorStop(1, 'rgba(125,215,255,0)');
+  g.addColorStop(0, 'rgba(240,185,11,0)');
+  g.addColorStop(0.24, 'rgba(240,185,11,0.13)');
+  g.addColorStop(0.45, 'rgba(240,185,11,0.05)');
+  g.addColorStop(1, 'rgba(240,185,11,0)');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(CX, CY, R * 1.5, 0, 7); ctx.fill();
 
@@ -291,7 +293,7 @@ function frame(t){
   ctx.fillStyle = ng; ctx.fillRect(CX - R, CY - R, R * 2, R * 2);
   ctx.restore();
 
-  ctx.beginPath(); ctx.arc(CX, CY, R * 1.012, 0, 7); ctx.strokeStyle = 'rgba(125,215,255,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.arc(CX, CY, R * 1.012, 0, 7); ctx.strokeStyle = 'rgba(240,185,11,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.beginPath(); ctx.arc(CX, CY, R * 1.1, 0, 7); ctx.strokeStyle = 'rgba(240,185,11,0.14)'; ctx.lineWidth = 1; ctx.stroke();
 
   /* fresnel rim light on sun side of limb */
