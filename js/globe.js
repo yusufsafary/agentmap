@@ -44,16 +44,23 @@ var dots = [];
     if (land(x, y, z)) dots.push({ x: x, y: y, z: z, distF: 0 }); } })();
 
 var PROJECTS = ['CONTEXTGRAPH','AGENTLABS','LUMEN','URBANOVA','HUMANOVA','VITALIQ','AGENTNOVA','REZONANT','AGENTGRAPH','BLACKSITE','COINFIN','TERROVA','BLACKTOKEN','ECHO VAULT','WOOZCODE','PRESSCHAIN'];
+/* Binance Agent ID Hackathon Week 2 Top 20, injected as moving globe pins.
+   Contextgraph (rank 19) is already featured pin 0, highlighted gold. */
+var HACKATHON = ['Agentic Coin','JAGER AGENT','Kuji Crypto','Forecast League','sidecoo','DragonMarket','All in Crypto','Gang.fun','Agent Wilds','AUGENT','SYMPHONY','PEARL Auto-Miner','AgentBadge','DeepShard','AgentQuest','Relay','AgentGate','FAGENT','Contextgraph','LORDHOLD'];
+var PIN_DEFS = PROJECTS.map(function(n, i){ return { name: n, hack: i === 0, rank: i === 0 ? 19 : 0, featured: i === 0, group: i % 4 }; });
+HACKATHON.forEach(function(n, i){ if (i === 18) return; PIN_DEFS.push({ name: n.toUpperCase(), hack: true, rank: i + 1, featured: false, group: (i + 1) % 4 }); });
 var pins = [];
 (function(){ var rnd = mulberry(7); var guard = 0;
-  while (pins.length < PROJECTS.length && guard++ < 6000){
+  while (pins.length < PIN_DEFS.length && guard++ < 40000){
     var u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
     var x = rr * Math.cos(a), y = u, z = rr * Math.sin(a);
     if (!land(x, y, z)) continue;
+    var def = PIN_DEFS[pins.length];
+    var minD = def.hack && !def.featured ? 0.035 : 0.09;
     var clash = false;
-    for (var j = 0; j < pins.length; j++){ var p = pins[j]; if ((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) + (p.z - z) * (p.z - z) < 0.13) clash = true; }
+    for (var j = 0; j < pins.length; j++){ var p = pins[j]; if ((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) + (p.z - z) * (p.z - z) < minD) clash = true; }
     if (clash) continue;
-    pins.push({ x: x, y: y, z: z, name: PROJECTS[pins.length], phase: rnd() * Math.PI * 2, featured: pins.length === 0, sx: 0, sy: 0, sz: -1 });
+    pins.push({ x: x, y: y, z: z, name: def.name, hack: def.hack, rank: def.rank, group: def.group, phase: rnd() * Math.PI * 2, featured: def.featured, sx: 0, sy: 0, sz: -1 });
   } })();
 
 /* sonar geometry: angular distance of each dot from featured pin, plus a basis for a sweep ring */
@@ -149,8 +156,8 @@ function handleTap(px, py){
 function showChip(p){
   if (!chip) return;
   document.getElementById('chipName').textContent = p.name;
-  document.getElementById('chipStatus').textContent = p.featured ? 'EXPEDITION TARGET · LIVE' : 'PINNED · LIVE ON CHAIN';
-  document.getElementById('chipDetail').textContent = p.featured ? 'Stamps pay 25,000 $MAP. Golden stamps pay 250,000 $MAP.' : 'Pin status reads straight from chain.';
+  document.getElementById('chipStatus').textContent = p.featured ? 'HACKATHON TOP 20 · RANK 19 · LIVE' : (p.hack ? 'BINANCE AGENT ID HACKATHON · WEEK 2 RANK ' + p.rank : 'PINNED · LIVE ON CHAIN');
+  document.getElementById('chipDetail').textContent = p.featured ? 'Stamps pay 25,000 $MAP. Golden stamps pay 250,000 $MAP.' : (p.hack ? 'Ecosystem registry pin. Listing carries no Globes seat and no endorsement claim.' : 'Pin status reads straight from chain.');
   chip.classList.add('show');
   chip.style.left = p.sx + 'px'; chip.style.top = p.sy + 'px';
 }
@@ -464,6 +471,9 @@ function frame(t){
 
   ctx.textAlign = 'left';
   var mobile = W < 640;
+  /* label rotation: one of four pin groups reads at full strength, others fade back */
+  var cycle = (t % 16000) / 4000, activeGroup = Math.floor(cycle) % 4, cycleFrac = cycle - Math.floor(cycle);
+  var labelRects = [];
   for (i = 0; i < pins.length; i++){
     p = pins[i];
     var rp2 = rot(p);
@@ -492,10 +502,23 @@ function frame(t){
     var hh = (p.featured ? 7 : 5.4) * pulse; ctx.fillRect(-hh / 2, -hh / 2, hh, hh); ctx.restore();
     ctx.beginPath(); ctx.arc(s.x, s.y, 11 + 4 * Math.sin(t * 0.005 + p.phase), 0, 7);
     ctx.strokeStyle = 'rgba(240,185,11,0.35)'; ctx.lineWidth = 1; ctx.stroke();
-    if (mobile && !p.featured && rp2.z < 0.55) continue;
-    ctx.font = (p.featured ? '700 12px "Space Grotesk", sans-serif' : (mobile ? '600 8.5px "Plex Mono", monospace' : '600 10.5px "Plex Mono", monospace'));
-    ctx.fillStyle = p.featured ? '#ffd75e' : 'rgba(237,234,226,0.92)';
-    ctx.fillText(p.name, s.x + (mobile ? 10 : 14), s.y + 3.5);
+    if (mobile && !p.featured && rp2.z < 0.38) continue;
+    var labelAlpha = p.featured ? 1 : (p.group === activeGroup ? Math.min(1, cycleFrac * 4 + 0.25) : 0.16);
+    if (!p.featured && labelAlpha < 0.5 && mobile) continue;
+    var label = p.hack ? ((p.rank < 10 ? '0' : '') + p.rank + ' ' + p.name) : p.name;
+    ctx.font = (p.featured ? '700 12px "Space Grotesk", sans-serif' : (mobile ? '600 8px "Plex Mono", monospace' : '600 10px "Plex Mono", monospace'));
+    var lx = s.x + (mobile ? 9 : 13), ly = s.y + 3.5;
+    var lw = ctx.measureText(label).width;
+    if (lx + lw > W - 4) lx = Math.max(4, s.x - lw - 9);
+    var overlap = false;
+    for (var q = 0; q < labelRects.length; q++){ var rc = labelRects[q]; if (lx < rc.x + rc.w && lx + lw > rc.x && ly - 9 < rc.y + 11 && ly + 3 > rc.y) overlap = true; }
+    if (overlap && !p.featured) continue;
+    labelRects.push({ x: lx, y: ly - 9, w: lw });
+    ctx.save(); ctx.globalAlpha = labelAlpha;
+    ctx.fillStyle = p.featured ? '#ffd75e' : (p.hack ? 'rgba(255,215,94,0.96)' : 'rgba(237,234,226,0.92)');
+    ctx.shadowColor = 'rgba(4,5,10,0.9)'; ctx.shadowBlur = 4;
+    ctx.fillText(label, lx, ly);
+    ctx.restore();
   }
 
   if (selected && chip){
