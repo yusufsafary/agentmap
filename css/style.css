@@ -434,3 +434,28 @@ section.blk.compact{padding:52px 0 60px}
  .brief-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(hover:hover){.brief{transition:transform .3s cubic-bezier(.22,.61,.21,1),border-color .3s ease}.brief:hover{transform:translateY(-2px);border-color:rgba(240,185,11,.55)}}
+
+/* ---------- v13 top20 injected into globes head ---------- */
+.globes-head{max-width:760px}
+.globes-head h2.sec{font-size:44px;line-height:.98;letter-spacing:.01em;margin-top:16px}
+.globes-head .lede{margin-top:16px}
+section.blk.globes .top20{margin:34px 0 40px;border:1px solid var(--linegold);background:linear-gradient(180deg,rgba(240,185,11,.06),rgba(10,12,18,.72));padding:24px 18px 18px;position:relative}
+section.blk.globes .top20::before{content:'';position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);pointer-events:none}
+section.blk.globes .top20::after{content:'';position:absolute;bottom:-1px;right:-1px;width:16px;height:16px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);pointer-events:none}
+section.blk.globes .top20-head{display:grid;gap:0}
+section.blk.globes .top20-head h3{font-size:24px;margin-top:10px}
+section.blk.globes .top20-head p{max-width:760px}
+section.blk.globes .top20-grid{margin-top:20px}
+section.blk.globes .top20-grid li{background:rgba(4,5,10,.82)}
+section.blk.globes .globes-grid{align-items:center}
+section.blk.globes .alloc{margin-top:18px}
+@media(min-width:900px){
+ .globes-head h2.sec{font-size:72px}
+ section.blk.globes .top20{padding:30px 28px 24px;margin:42px 0 52px}
+ section.blk.globes .top20-head{grid-template-columns:minmax(0,1fr) minmax(0,420px);column-gap:48px;align-items:end}
+ section.blk.globes .top20-head .kick{grid-column:1/-1}
+ section.blk.globes .top20-head h3{font-size:32px}
+ section.blk.globes .top20-head p{margin-top:0}
+ section.blk.globes .top20-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:420px){.globes-head h2.sec{font-size:40px}}
